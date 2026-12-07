@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import process from 'node:process'
 import * as core from '@actions/core'
 import * as cache from '@actions/cache'
 
