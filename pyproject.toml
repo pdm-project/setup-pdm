@@ -15,6 +15,6 @@ dev = [
     "setuptools; python_version=='3.11'",
     "six; python_version=='3.12'",
     "urllib3; python_version=='3.13'",
-    "filelock; python_version=='3.14'",
+    "sniffio; python_version=='3.14'",
     "h11; python_version=='3.15'",
 ]

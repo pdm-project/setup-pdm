@@ -10,7 +10,7 @@ PACKAGE_MAP = {
     "3.11": "setuptools",
     "3.12": "six",
     "3.13": "urllib3",
-    "3.14": "filelock",
+    "3.14": "sniffio",
     "3.15": "h11",
 }
 
