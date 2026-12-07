@@ -6,7 +6,7 @@ A GitHub Action that installs pdm properly for all Python versions
 
 Nowadays the main reason to use this action is that `actions/setup-python` [doesn't support](https://github.com/actions/setup-python/issues/587#issuecomment-1455797407) caching for PDM out of the box while `setup-pdm` does.
 
-Historically, this action made it easier to use PDM in repos where the Python version in use was older than the Python version required by PDM. PDM requires >=3.8 but works for projects using older versions.
+Historically, this action made it easier to use PDM in repos where the Python version in use was older than the Python version required by PDM. PDM requires >=3.10 but works for projects using older versions.
 
 ## Usage
 
@@ -14,7 +14,7 @@ Include the action in your workflow yaml:
 
 ```yaml
 steps:
-  - uses: actions/checkout@v4
+  - uses: actions/checkout@v7
   - name: Setup PDM
     uses: pdm-project/setup-pdm@v4
     # You are now able to use PDM in your workflow
@@ -59,9 +59,9 @@ This action also exposes the following outputs:
 This action has a built-in cache support. You can use it like this:
 
 ```yaml
-- uses: pdm-project/setup-pdm@v3
+- uses: pdm-project/setup-pdm@v4
   with:
-    python-version: 3.9
+    python-version: 3.11
     cache: true
 ```
 
@@ -70,9 +70,9 @@ The default path to calculate the cache key is `./pdm.lock`, you can change it b
 **Using a list of file paths to cache dependencies**
 
 ```yaml
-- uses: pdm-project/setup-pdm@v3
+- uses: pdm-project/setup-pdm@v4
   with:
-    python-version: 3.9
+    python-version: 3.11
     cache: true
     cache-dependency-path: |
       ./pdm.lock
@@ -82,9 +82,9 @@ The default path to calculate the cache key is `./pdm.lock`, you can change it b
 **Using a glob pattern to cache dependencies**
 
 ```yaml
-- uses: pdm-project/setup-pdm@v3
+- uses: pdm-project/setup-pdm@v4
   with:
-    python-version: 3.9
+    python-version: 3.11
     cache: true
     cache-dependency-path: '**/pdm.lock'
 ```
