@@ -17,7 +17,7 @@ function isPyPyVersion(versionSpec: string): boolean {
 }
 
 export async function fetchUrlAsBuffer(url: string): Promise<Buffer> {
-  const httpClient = new HttpClient('setup-pdm')
+  const httpClient = new HttpClient('setup-pdm', [], { allowRedirects: true })
   const response = await httpClient.get(url)
 
   if (response.message.statusCode !== 200) {

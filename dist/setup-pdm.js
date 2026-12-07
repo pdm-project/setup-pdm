@@ -124733,7 +124733,7 @@ function isPyPyVersion(versionSpec) {
   return versionSpec.startsWith("pypy");
 }
 async function fetchUrlAsBuffer(url2) {
-  const httpClient = new HttpClient("setup-pdm");
+  const httpClient = new HttpClient("setup-pdm", [], { allowRedirects: true });
   const response = await httpClient.get(url2);
   if (response.message.statusCode !== 200) {
     throw new Error(`Failed to fetch ${url2}: ${response.message.statusCode}`);
