@@ -1,8 +1,8 @@
 import fs from 'node:fs'
-import { Buffer } from 'node:buffer'
+import type { Buffer } from 'node:buffer'
 import * as core from '@actions/core'
 import * as cache from '@actions/cache'
-import got from 'got'
+import { HttpClient } from '@actions/http-client'
 import { useCpythonVersion } from 'setup-python/src/find-python'
 import { findPyPyVersion } from 'setup-python/src/find-pypy'
 import {
@@ -17,11 +17,14 @@ function isPyPyVersion(versionSpec: string): boolean {
 }
 
 export async function fetchUrlAsBuffer(url: string): Promise<Buffer> {
-  const response = await got(url)
-  if (!response.ok)
-    throw new Error(`Failed to fetch ${url}`)
+  const httpClient = new HttpClient('setup-pdm')
+  const response = await httpClient.get(url)
 
-  return Buffer.from(response.body)
+  if (response.message.statusCode !== 200) {
+    throw new Error(`Failed to fetch ${url}: ${response.message.statusCode}`)
+  }
+
+  return response.readBodyBuffer()
 }
 
 export async function findPythonVersion(version: string, architecture: string, allowPreReleases: boolean, freethreaded: boolean, updateEnvironment: boolean = true): Promise<string> {
@@ -47,7 +50,7 @@ export async function findPythonVersion(version: string, architecture: string, a
       updateEnvironment,
       false,
       allowPreReleases,
-      freethreaded
+      freethreaded,
     )
     pythonVersion = installed.version
     core.info(`Successfully set up ${installed.impl} (${pythonVersion})`)

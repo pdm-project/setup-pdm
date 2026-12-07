@@ -27049,6 +27049,7 @@ var require_commonjs2 = __commonJS({
 
 // src/cache-save.ts
 var import_node_fs2 = __toESM(require("node:fs"));
+var import_node_process2 = __toESM(require("node:process"));
 
 // node_modules/.pnpm/@actions+core@3.0.0/node_modules/@actions/core/lib/command.js
 var os = __toESM(require("os"), 1);
@@ -27124,11 +27125,11 @@ function escapeProperty(s) {
 // node_modules/.pnpm/@actions+core@3.0.0/node_modules/@actions/core/lib/core.js
 var os4 = __toESM(require("os"), 1);
 
-// node_modules/.pnpm/@actions+http-client@4.0.0/node_modules/@actions/http-client/lib/index.js
+// node_modules/.pnpm/@actions+http-client@4.0.1/node_modules/@actions/http-client/lib/index.js
 var http = __toESM(require("http"), 1);
 var https = __toESM(require("https"), 1);
 
-// node_modules/.pnpm/@actions+http-client@4.0.0/node_modules/@actions/http-client/lib/proxy.js
+// node_modules/.pnpm/@actions+http-client@4.0.1/node_modules/@actions/http-client/lib/proxy.js
 function getProxyUrl(reqUrl) {
   const usingSsl = reqUrl.protocol === "https:";
   if (checkBypass(reqUrl)) {
@@ -27201,7 +27202,7 @@ var DecodedURL = class extends URL {
   }
 };
 
-// node_modules/.pnpm/@actions+http-client@4.0.0/node_modules/@actions/http-client/lib/index.js
+// node_modules/.pnpm/@actions+http-client@4.0.1/node_modules/@actions/http-client/lib/index.js
 var tunnel = __toESM(require_tunnel2(), 1);
 var import_undici = __toESM(require_undici(), 1);
 var __awaiter = function(thisArg, _arguments, P, generator) {
@@ -27832,7 +27833,7 @@ var HttpClient = class {
 };
 var lowercaseKeys = (obj) => Object.keys(obj).reduce((c, k) => (c[k.toLowerCase()] = obj[k], c), {});
 
-// node_modules/.pnpm/@actions+http-client@4.0.0/node_modules/@actions/http-client/lib/auth.js
+// node_modules/.pnpm/@actions+http-client@4.0.1/node_modules/@actions/http-client/lib/auth.js
 var __awaiter2 = function(thisArg, _arguments, P, generator) {
   function adopt(value) {
     return value instanceof P ? value : new P(function(resolve2) {
@@ -61756,7 +61757,7 @@ async function run() {
     const err = error2;
     setFailed(err.message);
   }
-  process.exit();
+  import_node_process2.default.exit();
 }
 async function saveCache3() {
   const cachePaths = JSON.parse(getState("cache-paths"));
